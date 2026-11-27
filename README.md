@@ -1,13 +1,12 @@
 # Arta Security Bot
 
-![Status](https://img.shields.io/badge/status-active-brightgreen)
-![License](https://img.shields.io/badge/license-MIT-blue)
-![Node](https://img.shields.io/badge/node-%3E%3D18-green)
-![Chain](https://img.shields.io/badge/chains-BSC%20%7C%20ETH%20%7C%20Arbitrum-yellow)
+![Chains](https://img.shields.io/badge/chains-BSC%20%7C%20ETH%20%7C%20Arbitrum-yellow)
 
-Telegram bot for scanning BEP-20/ERC-20 tokens for scam risk signals — ownership, mintability, liquidity locks, and holder concentration — via on-chain checks and GoPlus Security cross-verification.
+Telegram bot for scanning BEP-20/ERC-20 tokens for scam risk signals — ownership, mintability,
+liquidity locks, and holder concentration — via on-chain checks and GoPlus Security
+cross-verification. Part of [Arta Security Lab](https://artablockchain.in).
 
-Part of the [Arta Security Lab](https://artablockchain.in) ecosystem.
+**Telegram:** [@ArtaSecurityScannerBot](https://t.me/ArtaSecurityScannerBot)
 
 ## What it checks
 
@@ -17,28 +16,26 @@ Part of the [Arta Security Lab](https://artablockchain.in) ecosystem.
 - **Honeypot signals** — mint/blacklist/pause/tax-control functions in bytecode
 - **GoPlus cross-check** — honeypot, buy/sell tax, proxy, source verification
 
-Scores are calibrated for established assets — a token with a large, real holder base and deep liquidity isn't scored the same as a two-day-old contract with identical technical flags.
+Scores are calibrated for established assets — a token with a large, real holder base and deep
+liquidity isn't scored the same as a two-day-old contract with identical technical flags.
 
-## Setup
+## Repository structure
 
-\`\`\`bash
-npm install
-cp .env.example .env   # fill in your keys
-\`\`\`
-
-Required environment variables:
-
-| Variable | Purpose |
+| File | Responsibility |
 |---|---|
-| \`ETHERSCAN_API_KEY\` | Holder data via Etherscan V2 multichain API (Ethereum/BSC/Arbitrum) |
-| \`TELEGRAM_BOT_TOKEN\` | Telegram bot token |
+| `src/goplus.js` | GoPlus Security API cross-verification |
+| `src/holders.js` | Holder count and concentration (Etherscan V2 multichain API) |
+| `src/liquidity.js` | LP pair state, burned/locked liquidity |
+| `src/riskEngine.js` | Aggregate risk scoring |
 
-## Run
+## Self-hosting status
 
-\`\`\`bash
-node src/bot.js
-\`\`\`
+The bot is currently operated as a hosted service by ArtaBlockchain Team. This repository does
+not yet contain everything needed for self-hosting — the package manifest and the bot entry
+point are not published yet. Self-hosting instructions will be added as the packaging work
+completes; track progress in the repository issues.
 
 ## License
 
-MIT
+This repository is currently published without a license file; usage terms will be clarified
+by the team.
