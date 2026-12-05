@@ -2,40 +2,39 @@
 
 ![Chains](https://img.shields.io/badge/chains-BSC%20%7C%20ETH%20%7C%20Arbitrum-yellow)
 
-Telegram bot for scanning BEP-20/ERC-20 tokens for scam risk signals — ownership, mintability,
-liquidity locks, and holder concentration — via on-chain checks and GoPlus Security
-cross-verification. Part of [Arta Security Lab](https://artablockchain.in).
+Telegram-facing blockchain token-risk service operated by **Arta Blockchain**.
 
-**Telegram:** [@ArtaSecurityScannerBot](https://t.me/ArtaSecurityScannerBot)
+**Telegram:** [@ArtaSecurityScannerBot](https://t.me/ArtaSecurityScannerBot)  
+**Product documentation:** [Published implementation scope](https://github.com/artablok/arta-docs/blob/main/products/arta-security-bot.md)  
+**Threat intelligence feeds:** [crypto-security-research](https://github.com/artablok/crypto-security-research)
 
-## What it checks
+## Analysis areas represented in the published source
 
-- **Ownership** — renounced or not, owner address
-- **Liquidity** — PancakeSwap WBNB pair, reserve depth, LP burned/locked (Unicrypt, PinkLock)
-- **Holders** — holder count, top-10 concentration
-- **Honeypot signals** — mint/blacklist/pause/tax-control functions in bytecode
-- **GoPlus cross-check** — honeypot, buy/sell tax, proxy, source verification
+- **Ownership and contract controls** — ownership and privileged-function signals.
+- **Liquidity** — PancakeSwap WBNB pair reserves and selected LP burn/locker observations.
+- **Holders** — sampled holder distribution and top-holder concentration.
+- **Honeypot indicators** — contract behavior and token-control signals.
+- **GoPlus cross-check** — external token-security indicators such as honeypot, tax, proxy and source-verification flags.
 
-Scores are calibrated for established assets — a token with a large, real holder base and deep
-liquidity isn't scored the same as a two-day-old contract with identical technical flags.
+Risk outputs are screening signals. They are not proof of fraud, a guarantee of safety, financial advice or a substitute for an independent audit.
 
-## Repository structure
+## Published source modules
 
 | File | Responsibility |
 |---|---|
-| `src/goplus.js` | GoPlus Security API cross-verification |
-| `src/holders.js` | Holder count and concentration (Etherscan V2 multichain API) |
-| `src/liquidity.js` | LP pair state, burned/locked liquidity |
-| `src/riskEngine.js` | Aggregate risk scoring |
+| `src/goplus.js` | GoPlus token-security cross-check; currently configured for BNB Smart Chain (chain ID 56) |
+| `src/holders.js` | Etherscan V2 holder sampling; configured for BSC, Ethereum and Arbitrum |
+| `src/liquidity.js` | PancakeSwap WBNB pair and selected LP-address observations |
+| `src/riskEngine.js` | Aggregates the analysis-module results |
 
-## Self-hosting status
+See [docs/IMPLEMENTATION_SCOPE.md](./docs/IMPLEMENTATION_SCOPE.md) for the inspected source boundaries and missing runtime components.
 
-The bot is currently operated as a hosted service by ArtaBlockchain Team. This repository does
-not yet contain everything needed for self-hosting — the package manifest and the bot entry
-point are not published yet. Self-hosting instructions will be added as the packaging work
-completes; track progress in the repository issues.
+## Deployment and self-hosting
+
+This repository publishes selected analysis modules and is **not currently a complete self-hosting distribution**. The Telegram bot entry point, complete package manifest and all runtime dependencies are not published here. The hosted service may include components that are not represented in this repository.
+
+No production Telegram token or provider credential belongs in this repository. Use server-side secret storage for deployment credentials.
 
 ## License
 
-This repository is currently published without a license file; usage terms will be clarified
-by the team.
+No license file is currently published in this repository. All rights remain with their respective owners; no redistribution or commercial-use permission is implied.
