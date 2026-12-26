@@ -37,4 +37,4 @@ No production Telegram token or provider credential belongs in this repository. 
 
 ## License
 
-No license file is currently published in this repository. All rights remain with their respective owners; no redistribution or commercial-use permission is implied.
+Released under the MIT License (see LICENSE).
